@@ -39,8 +39,7 @@ public class AutoClicker extends Module {
 			mc.gameMode.attack(player, target);
 			player.swing(InteractionHand.MAIN_HAND);
 		} else if (hit instanceof BlockHitResult blockHit) {
-			mc.gameMode.handleBlockBreakAction(blockHit.getBlockPos(), net.minecraft.network.protocol.game.ServerboundPlayerActionPacket.Action.START_DESTROY_BLOCK,
-					blockHit.getDirection(), mc.level.getMaxBuildHeight());
+			mc.gameMode.startDestroyBlock(blockHit.getBlockPos(), blockHit.getDirection());
 			player.swing(InteractionHand.MAIN_HAND);
 		}
 	}
